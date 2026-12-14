@@ -123,3 +123,32 @@ INSERT INTO enrollments (enrollment_id, student_id, course_id,enrollment_date,pr
 select concat(s.first_name,' ',s.last_name) as full_name, c.course_title, e.paid_amount from students as s
 inner join enrollments as e on e.student_id = s.student_id
 inner join courses as c on e.course_id = c.course_id
+
+
+-- 11 Display all students and their enrolled courses.
+-- Include students who have not enrolled in any course using a LEFT JOIN.
+select concat(s.first_name,' ',s.last_name) as student_name, c.course_title from students as s
+left join enrollments as e on e.student_id = s.student_id
+left join courses as c on e.course_id = c.course_id
+
+
+-- 12 Display all courses and their enrolled students.
+-- Include courses that have no enrollments using a RIGHT JOIN.
+select c.course_title, concat(s.first_name,' ',s.last_name) from students as s
+right join enrollments as e on e.student_id = s.student_id
+right join courses as c on e.course_id = c.course_id
+
+
+-- 13 Display all students and all courses, even if there is no matching enrollment, using a FULL JOIN.
+select concat(s.first_name,' ',s.last_name), c.course_title from students as s
+full join enrollments as e on e.student_id = s.student_id
+full join courses as c on e.course_id = c.course_id
+
+-- 14 Show the number of enrollments per year based on enrollment_date.
+select extract(year from enrollment_date) as enrollment_year, count(*) as total_enrollment from enrollments
+group by extract(year from enrollment_date)
+
+-- 15 Find the average progress percentage per course, ignoring NULL values.
+select c.course_title, avg(e.progress_percentage) from courses as c
+join enrollments as e on e.course_id = c.course_id
+group by e.course_id, c.course_title
